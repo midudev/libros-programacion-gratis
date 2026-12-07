@@ -540,13 +540,6 @@ export const librarySections: LibrarySection[] = [
     accent: 'blue',
     books: [
       {
-        id: 'typescript-introduccion-a-typescript',
-        title: 'Introducción a TypeScript',
-        href: 'https://khru.gitbooks.io/typescript/',
-        author: 'Emmanuel Valverde Ramos',
-        formats: ['HTML'],
-      },
-      {
         id: 'typescript-en-profundidad',
         title: 'TypeScript en Profundidad',
         href: 'https://github.com/melissarofman/typescript-book',
@@ -885,7 +878,7 @@ export const librarySections: LibrarySection[] = [
       {
         id: 'el-libro-de-satoshi',
         title: 'El Libro de Satoshi',
-        href: 'http://www.libroblockchain.com/satoshi/',
+        href: 'https://libroblockchain.com/satoshi/',
         author: 'Phil Champagne',
         formats: ['HTML'],
       },
@@ -1030,12 +1023,6 @@ export const librarySections: LibrarySection[] = [
         note: 'Edición de 2022 de «Piensa en Haskell».',
       },
       {
-        id: 'aprende-haskell-por-el-bien-de-todos',
-        title: '¡Aprende Haskell por el bien de todos!',
-        href: 'http://aprendehaskell.es/main.html',
-        formats: ['HTML'],
-      },
-      {
         id: 'piensa-en-haskell-y-en-python',
         title: 'Piensa en Haskell y en Python',
         href: '/books/haskell-python-ejercicios.pdf',
@@ -1065,13 +1052,6 @@ export const librarySections: LibrarySection[] = [
         href: '/books/go-pequeno-libro.pdf',
         author: 'Karl Seguin, traducido por Raúl Exposito',
         formats: ['PDF'],
-      },
-      {
-        id: 'go-en-espanol',
-        title: 'Go en Español',
-        href: 'https://nachopacheco.gitbooks.io/go-es/content/doc/',
-        author: 'Nacho Pacheco',
-        formats: ['HTML'],
       },
       {
         id: 'un-tour-por-go',
@@ -1751,13 +1731,6 @@ export const librarySections: LibrarySection[] = [
         formats: ["PDF"],
       },
       {
-        id: 'angularjs',
-        title: "AngularJS",
-        href: "https://eladrodriguez.gitbooks.io/angularjs",
-        author: "Elad Rodriguez",
-        formats: ["HTML"],
-      },
-      {
         id: 'documentacion-de-angular-en-espanol',
         title: 'Documentación de Angular en español',
         href: 'https://docs.angular.lat/',
@@ -1842,7 +1815,7 @@ export const librarySections: LibrarySection[] = [
       {
         id: 'git-magic',
         title: 'Git Magic',
-        href: 'http://www-cs-students.stanford.edu/~blynn/gitmagic/intl/es/',
+        href: 'https://crypto.stanford.edu/~blynn/gitmagic/intl/es/',
         author: 'Ben Lynn',
         formats: ['HTML'],
       },
