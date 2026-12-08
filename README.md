@@ -156,7 +156,6 @@ La puerta de entrada a la web moderna, desde fundamentos hasta buenas prácticas
 
 Tipos, tooling y confianza para escalar aplicaciones front y back.
 
-- [Introducción a TypeScript](https://khru.gitbooks.io/typescript/) — Emmanuel Valverde Ramos · HTML
 - [TypeScript en Profundidad](https://github.com/melissarofman/typescript-book) — Basarat Ali Syed, traducido por Melissa Rofman · HTML
 - [Introducción a TypeScript](https://librosgratis.dev/books/typescript-introduccion-adictos-trabajo.pdf) — Adictos al Trabajo · PDF, EPUB
 - [TypeScript para Principiantes](https://librosgratis.dev/books/typescript-para-principiantes-envato-tuts.pdf) — Envato Tuts+ · PDF, EPUB
@@ -226,7 +225,7 @@ Rendimiento, seguridad de memoria y una comunidad técnica con mucha calidad.
 Descentralización, contratos inteligentes y criptografía aplicada.
 
 - [Bitcoin: Un sistema de efectivo electrónico de usuario a usuario](https://bitcoin.org/files/bitcoin-paper/bitcoin_es.pdf) — Satoshi Nakamoto · PDF
-- [El Libro de Satoshi](http://www.libroblockchain.com/satoshi/) — Phil Champagne · HTML
+- [El Libro de Satoshi](https://libroblockchain.com/satoshi/) — Phil Champagne · HTML
 - [Entendiendo el Blockchain](https://www.secmca.org/wp-content/uploads/2019/12/Blockchain.pdf) — SECMCA · PDF
 - [Solidity: Documentación oficial en español](https://solidity-es.readthedocs.io/) · HTML
 - [Aprendiendo Bitcoin desde la Línea de Comandos](https://github.com/BlockchainCommons/Learning-Bitcoin-from-the-Command-Line/blob/master/es/README.md) — Blockchain Commons, traducción de la comunidad · HTML
@@ -258,7 +257,6 @@ Backend pragmático con mucha historia y recursos excelentes para aprender bien.
 Pensamiento funcional duro y puro para expandir cómo entiendes el código.
 
 - [Ejercicios de programación funcional con Haskell](https://librosgratis.dev/books/haskell-piensa.pdf) — José A. Alonso Jiménez, Mª José Hidalgo Doblado · PDF _Edición de 2022 de «Piensa en Haskell»._
-- [¡Aprende Haskell por el bien de todos!](http://aprendehaskell.es/main.html) · HTML
 - [Piensa en Haskell y en Python](https://librosgratis.dev/books/haskell-python-ejercicios.pdf) — José A. Alonso Jiménez · PDF, EPUB
 - [Temas de programación funcional](https://www.cs.us.es/~jalonso/cursos/i1m/temas/2019-20-I1M-temas-PF.pdf) — José A. Alonso Jiménez · PDF
 
@@ -269,7 +267,6 @@ Pensamiento funcional duro y puro para expandir cómo entiendes el código.
 Concurrencia, simplicidad y tooling impecable para servicios y utilidades.
 
 - [El pequeño libro de Go](https://librosgratis.dev/books/go-pequeno-libro.pdf) — Karl Seguin, traducido por Raúl Exposito · PDF, EPUB
-- [Go en Español](https://nachopacheco.gitbooks.io/go-es/content/doc/) — Nacho Pacheco · HTML
 - [Un tour por Go](https://go-tour-lat.appspot.com/) — Equipo de Go, traducido por Gophers LATAM · HTML
 - [Go Ya](https://www.tutorialesprogramacionya.com/goya/) — Diego Moisset · HTML
 
@@ -423,7 +420,6 @@ Arquitectura frontend con TypeScript, componentes y patrones de aplicación.
 - [Guía de estilo AngularJS](https://github.com/johnpapa/angular-styleguide/blob/master/a1/i18n/es-ES.md) — John Papa, et al · HTML
 - [Aprendizaje Angular](https://riptutorial.com/Download/angular-es.pdf) — Stack Overflow Documentation · PDF
 - [Aprendizaje Angular 2](https://riptutorial.com/Download/angular-2-es.pdf) — Stack Overflow Documentation · PDF
-- [AngularJS](https://eladrodriguez.gitbooks.io/angularjs) — Elad Rodriguez · HTML
 - [Documentación de Angular en español](https://docs.angular.lat/) — Google, traducido por Angular Hispano · HTML
 
 ## Django
@@ -447,7 +443,7 @@ Versionado bien aprendido para colaborar sin miedo a romper nada.
 - [Pro Git](https://librosgratis.dev/books/git-pro.pdf) — Scott Chacon y Ben Straub · PDF, EPUB
 - [Git, la guía sencilla](https://rogerdudler.github.io/git-guide/index.es.html) — Roger Dudler · HTML
 - [Git Immersion en español](https://esparta.github.io/gitimmersion-spanish/) · HTML
-- [Git Magic](http://www-cs-students.stanford.edu/~blynn/gitmagic/intl/es/) — Ben Lynn · HTML
+- [Git Magic](https://crypto.stanford.edu/~blynn/gitmagic/intl/es/) — Ben Lynn · HTML
 - [Manual de Git](https://aprendeconalf.es/git-manual/) — Alfredo Sánchez Alberca · HTML, EPUB
 - [El Control de Versiones con Git](https://swcarpentry.github.io/git-novice-es/) — Software Carpentry · HTML
 - [Reglas de vuelo para Git](https://github.com/k88hudson/git-flight-rules/blob/master/README_es.md) — Kate Hudson y colaboradores · HTML
