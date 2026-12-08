@@ -1,6 +1,7 @@
 [
   "97-cosas-que-todo-programador-deberia-saber.epub",
   "algoritmos-pseudocodigo-ordinogramas.epub",
+  "aprende-haskell-por-el-bien-de-todos.epub",
   "apuntes-estructuras-datos-algoritmos.epub",
   "aspnet-core-pequeno-libro.epub",
   "bases-conceptuales-programacion.epub",
@@ -16,6 +17,7 @@
   "estructuras-de-datos.epub",
   "fundamentos-programacion.epub",
   "git-pro.epub",
+  "go-en-espanol.epub",
   "go-pequeno-libro.epub",
   "guia-scrum-european.epub",
   "haskell-python-ejercicios.epub",
@@ -57,5 +59,6 @@
   "sql-apuntes-basicos.epub",
   "typescript-aprendizaje.epub",
   "typescript-introduccion-adictos-trabajo.epub",
+  "typescript-introduccion-valverde.epub",
   "typescript-para-principiantes-envato-tuts.epub"
 ]

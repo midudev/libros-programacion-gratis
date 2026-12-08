@@ -540,6 +540,13 @@ export const librarySections: LibrarySection[] = [
     accent: 'blue',
     books: [
       {
+        id: 'typescript-introduccion-a-typescript',
+        title: 'Introducción a TypeScript',
+        href: '/books/typescript-introduccion-valverde.pdf',
+        author: 'Emmanuel Valverde Ramos y Pedro Hernández-Mora de Fuentes',
+        formats: ['PDF'],
+      },
+      {
         id: 'typescript-en-profundidad',
         title: 'TypeScript en Profundidad',
         href: 'https://github.com/melissarofman/typescript-book',
@@ -1023,6 +1030,13 @@ export const librarySections: LibrarySection[] = [
         note: 'Edición de 2022 de «Piensa en Haskell».',
       },
       {
+        id: 'aprende-haskell-por-el-bien-de-todos',
+        title: '¡Aprende Haskell por el bien de todos!',
+        href: '/books/aprende-haskell-por-el-bien-de-todos.pdf',
+        author: 'Miran Lipovača, traducido por Álvaro Vilanova Vidal',
+        formats: ['PDF'],
+      },
+      {
         id: 'piensa-en-haskell-y-en-python',
         title: 'Piensa en Haskell y en Python',
         href: '/books/haskell-python-ejercicios.pdf',
@@ -1051,6 +1065,13 @@ export const librarySections: LibrarySection[] = [
         title: 'El pequeño libro de Go',
         href: '/books/go-pequeno-libro.pdf',
         author: 'Karl Seguin, traducido por Raúl Exposito',
+        formats: ['PDF'],
+      },
+      {
+        id: 'go-en-espanol',
+        title: 'Go en Español',
+        href: '/books/go-en-espanol.pdf',
+        author: 'Nacho Pacheco',
         formats: ['PDF'],
       },
       {

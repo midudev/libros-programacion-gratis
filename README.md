@@ -156,6 +156,7 @@ La puerta de entrada a la web moderna, desde fundamentos hasta buenas prácticas
 
 Tipos, tooling y confianza para escalar aplicaciones front y back.
 
+- [Introducción a TypeScript](https://librosgratis.dev/books/typescript-introduccion-valverde.pdf) — Emmanuel Valverde Ramos y Pedro Hernández-Mora de Fuentes · PDF, EPUB
 - [TypeScript en Profundidad](https://github.com/melissarofman/typescript-book) — Basarat Ali Syed, traducido por Melissa Rofman · HTML
 - [Introducción a TypeScript](https://librosgratis.dev/books/typescript-introduccion-adictos-trabajo.pdf) — Adictos al Trabajo · PDF, EPUB
 - [TypeScript para Principiantes](https://librosgratis.dev/books/typescript-para-principiantes-envato-tuts.pdf) — Envato Tuts+ · PDF, EPUB
@@ -257,6 +258,7 @@ Backend pragmático con mucha historia y recursos excelentes para aprender bien.
 Pensamiento funcional duro y puro para expandir cómo entiendes el código.
 
 - [Ejercicios de programación funcional con Haskell](https://librosgratis.dev/books/haskell-piensa.pdf) — José A. Alonso Jiménez, Mª José Hidalgo Doblado · PDF _Edición de 2022 de «Piensa en Haskell»._
+- [¡Aprende Haskell por el bien de todos!](https://librosgratis.dev/books/aprende-haskell-por-el-bien-de-todos.pdf) — Miran Lipovača, traducido por Álvaro Vilanova Vidal · PDF, EPUB
 - [Piensa en Haskell y en Python](https://librosgratis.dev/books/haskell-python-ejercicios.pdf) — José A. Alonso Jiménez · PDF, EPUB
 - [Temas de programación funcional](https://www.cs.us.es/~jalonso/cursos/i1m/temas/2019-20-I1M-temas-PF.pdf) — José A. Alonso Jiménez · PDF
 
@@ -267,6 +269,7 @@ Pensamiento funcional duro y puro para expandir cómo entiendes el código.
 Concurrencia, simplicidad y tooling impecable para servicios y utilidades.
 
 - [El pequeño libro de Go](https://librosgratis.dev/books/go-pequeno-libro.pdf) — Karl Seguin, traducido por Raúl Exposito · PDF, EPUB
+- [Go en Español](https://librosgratis.dev/books/go-en-espanol.pdf) — Nacho Pacheco · PDF, EPUB
 - [Un tour por Go](https://go-tour-lat.appspot.com/) — Equipo de Go, traducido por Gophers LATAM · HTML
 - [Go Ya](https://www.tutorialesprogramacionya.com/goya/) — Diego Moisset · HTML
 
