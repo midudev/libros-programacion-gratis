@@ -1,3 +1,5 @@
+packages:
+  - '.'
 minimumReleaseAgeExclude:
   - '@astrojs/cloudflare@15.0.0'
   - '@astrojs/vite-plugin-astro@0.1.6'

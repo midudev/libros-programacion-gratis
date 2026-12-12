@@ -1,6 +1,9 @@
 {
   "name": "libros-programacion-gratis",
   "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "dev": "pnpm -C web dev",
     "build": "pnpm -C web build",
