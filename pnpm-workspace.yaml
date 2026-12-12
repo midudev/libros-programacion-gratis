@@ -5,7 +5,7 @@ allowBuilds:
   sharp: true
   workerd: true
 minimumReleaseAgeExclude:
-  - '@astrojs/cloudflare@14.1.7'
+  - '@astrojs/cloudflare@14.1.7 || 15.0.0'
   - '@astrojs/compiler-binding-darwin-arm64@0.3.2'
   - '@astrojs/compiler-binding-darwin-x64@0.3.2'
   - '@astrojs/compiler-binding-linux-arm64-gnu@0.3.2'
@@ -17,4 +17,13 @@ minimumReleaseAgeExclude:
   - '@astrojs/compiler-binding-win32-x64-msvc@0.3.2'
   - '@astrojs/compiler-binding@0.3.2'
   - '@astrojs/compiler-rs@0.3.2'
-  - astro@7.1.6
+  - astro@7.1.6 || 7.5.1
+  - '@cloudflare/build-output-utils@1.0.0'
+  - '@cloudflare/config@1.0.0'
+  - '@cloudflare/runtime-types@1.0.0'
+  - cf@1.0.0
+  - miniflare@5.20261207.0
+  - '@cloudflare/vite-plugin@2.0.0'
+  - '@astrojs/vite-plugin-astro@0.1.6'
+overrides:
+  'css-what@7': 8.1.0

@@ -15,5 +15,11 @@
 /og-image.png
   Cache-Control: public, max-age=604800, immutable
 
+/temas.svg
+  Cache-Control: public, max-age=86400
+
+/logos/*
+  Cache-Control: public, max-age=604800
+
 /books/*
   Cache-Control: public, max-age=86400

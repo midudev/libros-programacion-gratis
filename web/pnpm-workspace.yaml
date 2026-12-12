@@ -1,0 +1,9 @@
+minimumReleaseAgeExclude:
+  - '@astrojs/cloudflare@15.0.0'
+  - '@astrojs/vite-plugin-astro@0.1.6'
+  - astro@7.5.1
+allowBuilds:
+  sharp: true
+  workerd: true
+overrides:
+  'css-what@7': 8.1.0

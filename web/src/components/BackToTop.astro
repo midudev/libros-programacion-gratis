@@ -26,42 +26,12 @@ const { threshold = 600, label = 'Volver arriba' } = Astro.props;
 	if (btn) {
 		const threshold = Number(btn.dataset.threshold ?? 600);
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-		let ticking = false;
-
 		const update = () => {
-			ticking = false;
-			const y = window.scrollY ?? document.documentElement.scrollTop;
-			btn.hidden = y <= threshold;
+			const hidden = window.scrollY <= threshold;
+			if (btn.hidden !== hidden) btn.hidden = hidden;
 		};
 
-		const onScroll = () => {
-			if (!ticking) {
-				ticking = true;
-				requestAnimationFrame(update);
-			}
-		};
-
-		// Muestra cuando el buscador del hero sale de pantalla, como hace sticky-search.
-		const heroSearch = document.querySelector('[data-hero-search]');
-		let observer: IntersectionObserver | null = null;
-
-		if (heroSearch && 'IntersectionObserver' in window) {
-			observer = new IntersectionObserver(
-				(entries) => {
-					const visible = entries[0]?.isIntersecting ?? true;
-					if (!visible) {
-						btn.hidden = window.scrollY <= threshold ? true : false;
-						if (window.scrollY > threshold) btn.hidden = false;
-					} else if (window.scrollY <= threshold) {
-						btn.hidden = true;
-					}
-				},
-				{ rootMargin: '-80px 0px 0px 0px' }
-			);
-			observer.observe(heroSearch);
-		}
-
-		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('scroll', update, { passive: true });
 		update();
 
 		btn.addEventListener('click', () => {
@@ -71,8 +41,7 @@ const { threshold = 600, label = 'Volver arriba' } = Astro.props;
 		document.addEventListener(
 			'astro:before-swap',
 			() => {
-				window.removeEventListener('scroll', onScroll);
-				observer?.disconnect();
+				window.removeEventListener('scroll', update);
 			},
 			{ once: true }
 		);

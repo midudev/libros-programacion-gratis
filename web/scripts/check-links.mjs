@@ -12,7 +12,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 
 const defaultOptions = {
   concurrency: 8,
-  dist: 'dist/client',
+  dist: '.cloudflare/output/v1/workers/default/assets',
   report: null,
   retries: 1,
   timeout: 12_000,
@@ -93,7 +93,7 @@ function printHelp() {
   console.log(`Usage: node ./scripts/check-links.mjs [options]
 
 Options:
-  --dist=<path>          Directory with the built client files. Default: dist/client
+  --dist=<path>          Directory with the built client files. Default: ${defaultOptions.dist}
   --report=<path>        Write a JSON report for CI automation.
   --retries=<count>      Retries for transient external failures. Default: 1
   --timeout=<ms>         HTTP timeout per request. Default: 12000
@@ -130,18 +130,6 @@ function decodeHtmlEntities(value) {
     .replace(/&#39;/g, "'");
 }
 
-function getLineNumber(content, index) {
-  let line = 1;
-
-  for (let cursor = 0; cursor < index; cursor += 1) {
-    if (content.charCodeAt(cursor) === 10) {
-      line += 1;
-    }
-  }
-
-  return line;
-}
-
 function parseAttributes(rawAttributes = '') {
   const attributes = new Map();
   const attributePattern = /([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>`=]+))/g;
@@ -175,11 +163,15 @@ function extractLinks(htmlFile, rootDir) {
   const tagPattern = /<([a-z][\w:-]*)(\s[^<>]*?)?>/gi;
   let match;
 
+  let line = 1;
+  let cursor = 0;
   while ((match = tagPattern.exec(html))) {
+    while (cursor < match.index) {
+      if (html.charCodeAt(cursor++) === 10) line++;
+    }
     const tagName = match[1].toLowerCase();
     const attributes = parseAttributes(match[2]);
     const rel = new Set((attributes.get('rel') ?? '').toLowerCase().split(/\s+/).filter(Boolean));
-    const line = getLineNumber(html, match.index);
 
     for (const attr of ['href', 'src', 'poster']) {
       const value = attributes.get(attr);
@@ -284,7 +276,10 @@ function findLocalTarget(rootDir, pathname) {
   return { exists: false, path: candidates[0], type: null };
 }
 
+const idsByFile = new Map();
+
 function getIds(htmlFile) {
+  if (idsByFile.has(htmlFile)) return idsByFile.get(htmlFile);
   const html = readFileSync(htmlFile, 'utf8');
   const ids = new Set();
   const idPattern = /\sid\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi;
@@ -294,6 +289,7 @@ function getIds(htmlFile) {
     ids.add(decodeHtmlEntities(match[1] ?? match[2] ?? match[3] ?? ''));
   }
 
+  idsByFile.set(htmlFile, ids);
   return ids;
 }
 
@@ -312,7 +308,7 @@ function resolveInternalLink(link, rootDir) {
     };
   }
 
-  if (resolved.hash && target.type === 'html') {
+  if (resolved.hash && (target.type === 'html' || target.path.endsWith('.svg'))) {
     const fragment = safeDecodeURIComponent(resolved.hash.slice(1));
     const ids = getIds(target.path);
 
@@ -357,6 +353,7 @@ async function requestOnce(url, method, timeout) {
       signal: controller.signal,
     });
 
+    await response.body?.cancel();
     return {
       finalUrl: response.url,
       ok: response.status >= 200 && response.status < 400,
@@ -471,19 +468,20 @@ async function checkExternalLink(link, options) {
 }
 
 async function checkExternalLinks(links, options) {
-  const results = [];
+  // Una misma URL aparece en la portada, su tema y el pie de cientos de páginas.
+  const urls = [...new Set(links.map((link) => link.url))];
+  const results = new Map();
   let currentIndex = 0;
 
   async function worker() {
-    while (currentIndex < links.length) {
-      const link = links[currentIndex];
-      currentIndex += 1;
-      results.push(await checkExternalLink(link, options));
+    while (currentIndex < urls.length) {
+      const url = urls[currentIndex++];
+      results.set(url, await checkExternalLink({ url }, options));
     }
   }
 
-  await Promise.all(Array.from({ length: Math.min(options.concurrency, links.length) }, worker));
-  return results;
+  await Promise.all(Array.from({ length: Math.min(options.concurrency, urls.length) }, worker));
+  return links.map((link) => ({ ...link, ...results.get(link.url) }));
 }
 
 function dedupeLinks(links) {
@@ -539,6 +537,10 @@ async function main() {
   }
 
   const htmlFiles = walkHtmlFiles(rootDir);
+  if (htmlFiles.length === 0) {
+    throw new Error(`No HTML files in ${rootDir}. Run pnpm build first.`);
+  }
+
   const links = dedupeLinks(htmlFiles.flatMap((file) => extractLinks(file, rootDir)));
   const skippedLinks = links.filter((link) => {
     if (isSkippableUrl(link.url)) {

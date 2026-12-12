@@ -8,12 +8,10 @@ import { allBooks, librarySections, sourceRepository } from '../data/library';
 const title = 'Contribuir un libro gratis de programación en español | librosgratis.dev';
 const description =
   'Propón un libro o guía gratuita de programación en español sin tocar código. Generamos la issue de GitHub con título, categoría y formato listos para revisar.';
-const externalLinkRel = 'nofollow noopener noreferrer';
 const categories = librarySections.map((section) => section.title);
 const compactCatalog = allBooks.map((book) => ({
   title: book.title,
   href: book.href,
-  author: book.author,
   section: book.section,
 }));
 ---
@@ -39,7 +37,7 @@ const compactCatalog = allBooks.map((book) => ({
       </nav>
 
       <section class="page-hero" aria-labelledby="contribute-title">
-        <div class="animate-fade-in-up animate-duration-700">
+        <div>
           <p class="eyebrow eyebrow--accent">Contribuir</p>
           <h1 id="contribute-title">Propón un libro <em>gratis</em> para la biblioteca</h1>
           <p class="page-hero-lead">
@@ -158,7 +156,7 @@ const compactCatalog = allBooks.map((book) => ({
           <section class="issue-preview">
             <p class="card-label">Texto de la issue</p>
             <strong data-issue-title>[nuevo-libro] Nuevo recurso gratuito</strong>
-            <pre data-issue-body>Completa el formulario para ver la propuesta.</pre>
+            <pre data-issue-body tabindex="0">Completa el formulario para ver la propuesta.</pre>
           </section>
         </aside>
       </section>
@@ -189,20 +187,26 @@ const compactCatalog = allBooks.map((book) => ({
     const pageData = JSON.parse(document.querySelector('#contribution-data')?.textContent || '{}');
     const searchableCatalog = createSearchableCatalog(pageData.compactCatalog || []);
     const repositoryHref = pageData.repositoryHref || '';
-    const form = document.querySelector('[data-contribution-form]');
-    const createIssue = document.querySelector('[data-create-issue]');
-    const copyButton = document.querySelector('[data-copy-proposal]');
-    const formStatus = document.querySelector('[data-form-status]');
-    const urlStatus = document.querySelector('[data-url-status]');
-    const duplicateWarning = document.querySelector('[data-duplicate-warning]');
-    const noteCount = document.querySelector('[data-note-count]');
-    const previewTitle = document.querySelector('[data-preview-title]');
-    const previewAuthor = document.querySelector('[data-preview-author]');
-    const previewCategory = document.querySelector('[data-preview-category]');
-    const previewFormat = document.querySelector('[data-preview-format]');
-    const previewNote = document.querySelector('[data-preview-note]');
-    const issueTitle = document.querySelector('[data-issue-title]');
-    const issueBody = document.querySelector('[data-issue-body]');
+    function requiredElement<T extends HTMLElement = HTMLElement>(selector: string) {
+      const element = document.querySelector<T>(selector);
+      if (!element) throw new Error(`No se encontró ${selector}`);
+      return element;
+    }
+
+    const form = requiredElement<HTMLFormElement>('[data-contribution-form]');
+    const createIssue = requiredElement<HTMLAnchorElement>('[data-create-issue]');
+    const copyButton = requiredElement('[data-copy-proposal]');
+    const formStatus = requiredElement('[data-form-status]');
+    const urlStatus = requiredElement('[data-url-status]');
+    const duplicateWarning = requiredElement('[data-duplicate-warning]');
+    const noteCount = requiredElement('[data-note-count]');
+    const previewTitle = requiredElement('[data-preview-title]');
+    const previewAuthor = requiredElement('[data-preview-author]');
+    const previewCategory = requiredElement('[data-preview-category]');
+    const previewFormat = requiredElement('[data-preview-format]');
+    const previewNote = requiredElement('[data-preview-note]');
+    const issueTitle = requiredElement('[data-issue-title]');
+    const issueBody = requiredElement('[data-issue-body]');
 
     const getFormData = () => {
       const data = new FormData(form);
@@ -219,7 +223,7 @@ const compactCatalog = allBooks.map((book) => ({
       };
     };
 
-    const getMissingFields = (data) => {
+    const getMissingFields = (data: ReturnType<typeof getFormData>) => {
       const missing = [];
 
       if (!data.url) missing.push('URL');
@@ -284,7 +288,6 @@ const compactCatalog = allBooks.map((book) => ({
     };
 
     form.addEventListener('input', update);
-    form.addEventListener('change', update);
     createIssue.addEventListener('click', (event) => {
       if (createIssue.getAttribute('aria-disabled') === 'true') {
         event.preventDefault();
@@ -298,7 +301,7 @@ const compactCatalog = allBooks.map((book) => ({
         form.querySelector('.copy-fallback')?.remove();
         formStatus.textContent = 'Propuesta copiada al portapapeles.';
       } catch {
-        const fallback = form.querySelector('.copy-fallback') || document.createElement('textarea');
+        const fallback = form.querySelector<HTMLTextAreaElement>('.copy-fallback') || document.createElement('textarea');
         fallback.className = 'copy-fallback';
         fallback.value = proposal;
         fallback.readOnly = true;

@@ -1,26 +1,18 @@
 ---
-import Icon from './Icon.astro';
 import { getLocalPdfBook, type LibraryBook } from '../data/library';
 
 interface Props {
 	book: LibraryBook;
 	sectionTitle: string;
-	sectionGroup: string;
 	index?: number;
 	headingLevel?: 'h3' | 'h4';
 	showFavorite?: boolean;
 }
 
-const { book, sectionTitle, sectionGroup, index, headingLevel = 'h3', showFavorite = false } = Astro.props;
+const { book, sectionTitle, index, headingLevel = 'h3', showFavorite = false } = Astro.props;
 const Heading = headingLevel;
 
 const isExternalHref = (href: string) => /^https?:\/\//.test(href);
-const normalize = (value: string) =>
-	value
-		.normalize('NFD')
-		.replace(/[̀-ͯ]/g, '')
-		.toLowerCase();
-
 // Portada generativa. Con posición, color y patrón avanzan en pasos coprimos con
 // el tamaño de cada paleta: ninguna cubierta repite con sus vecinas en rejillas
 // de 2, 3 o 4 columnas. Sin posición, salen del id del libro.
@@ -48,12 +40,10 @@ const htmlIsExternal = hasHtmlVersion && isExternalHref(book.href);
 const opensInNewTab = isExternalHref(primaryHref);
 const formats = pdfBook?.formats ?? book.formats ?? [];
 const host = opensInNewTab ? new URL(primaryHref).hostname.replace(/^www\./, '') : '';
-const searchText = normalize(`${book.title} ${book.author ?? ''} ${sectionTitle} ${sectionGroup}`);
 ---
 
 <article
-	class:list={['book', pdfBook ? 'is-local' : 'is-external']}
-	data-search={searchText}
+	class="book"
 	data-pattern={coverPattern}
 	style={`--cover-hue: ${coverHue}`}
 >
@@ -77,7 +67,6 @@ const searchText = normalize(`${book.title} ${book.author ?? ''} ${sectionTitle}
 				)
 			}
 		</Heading>
-		<span class="book-cover-art" aria-hidden="true"></span>
 		{book.author && <p class="book-author">{book.author}</p>}
 
 		{
@@ -85,14 +74,11 @@ const searchText = normalize(`${book.title} ${book.author ?? ''} ${sectionTitle}
 				<button
 					class="book-fav"
 					type="button"
-					data-favorite="false"
 					data-book-id={book.id}
 					aria-label={`Guardar ${book.title} en favoritos`}
 					aria-pressed="false"
 					data-tooltip="Guardar"
-				>
-					<Icon name="heart" size={17} />
-				</button>
+				></button>
 			)
 		}
 	</div>
@@ -100,25 +86,22 @@ const searchText = normalize(`${book.title} ${book.author ?? ''} ${sectionTitle}
 	<div class="book-foot">
 		{
 			pdfBook ? (
-				<div class="book-actions" aria-label={`Opciones para ${book.title}`}>
+				<div class="book-actions">
 					<span class="book-action is-primary" aria-hidden="true">
-						<Icon name="read" size={15} />
 						Leer
 					</span>
 					{hasHtmlVersion && (
 						<a
-							class="book-action"
+							class="book-action is-web"
 							href={book.href}
 							target={htmlIsExternal ? '_blank' : undefined}
 							rel={htmlIsExternal ? 'nofollow noreferrer' : undefined}
 							aria-label={`Leer ${book.title} en la versión web`}
 						>
-							<Icon name={htmlIsExternal ? 'arrow-up-right' : 'arrow-right'} size={15} />
 							Web
 						</a>
 					)}
 					<a class="book-action" href={pdfBook.downloadPath} aria-label={`Descargar ${book.title} en PDF`}>
-						<Icon name="download" size={15} />
 						PDF
 					</a>
 					{pdfBook.epubHref && (
@@ -128,7 +111,6 @@ const searchText = normalize(`${book.title} ${book.author ?? ''} ${sectionTitle}
 							download={pdfBook.epubFileName}
 							aria-label={`Descargar ${book.title} en EPUB`}
 						>
-							<Icon name="download" size={15} />
 							EPUB
 						</a>
 					)}
@@ -144,7 +126,6 @@ const searchText = normalize(`${book.title} ${book.author ?? ''} ${sectionTitle}
 					{host && (
 						<span class="book-source" aria-hidden="true">
 							<span class="book-source-host">{host}</span>
-							<Icon name="arrow-up-right" size={14} />
 						</span>
 					)}
 				</>

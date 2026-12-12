@@ -7,6 +7,7 @@ export type LibraryBook = {
   title: string;
   href: string;
   pdfHref?: string;
+  streamPdf?: boolean;
   epubHref?: string;
   author?: string;
   formats?: string[];
@@ -177,6 +178,8 @@ export const librarySections: LibrarySection[] = [
         id: 'fundamentos-de-la-programacion',
         title: 'Fundamentos de la programación',
         href: '/books/fundamentos-programacion.pdf',
+        // El índice de este escaneo obliga a PDF.js a recorrer todos los bloques.
+        streamPdf: true,
         author: 'Luis Hernández Yáñez',
         formats: ['PDF'],
       },

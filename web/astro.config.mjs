@@ -6,10 +6,18 @@ import tailwindcss from '@tailwindcss/vite';
 // Fuentes autoalojadas: woff2 variables, subset latin y ejes recortados a los pesos que usa el diseño.
 const fontsDir = './src/assets/fonts';
 
+/** @satisfies {import('@cloudflare/vite-plugin').PluginConfig} */
+const cloudflarePluginOptions = { types: { includeRuntime: false } };
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://librosgratis.dev',
-  adapter: cloudflare(),
+  // Sitio estático. Las declaraciones globales del Worker colisionan con el DOM de los scripts.
+  adapter: cloudflare({
+    ...cloudflarePluginOptions,
+    imageService: 'compile',
+    prerenderEnvironment: 'node',
+  }),
   fonts: [
     {
       provider: fontProviders.local(),

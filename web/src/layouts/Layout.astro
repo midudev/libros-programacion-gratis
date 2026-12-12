@@ -112,7 +112,8 @@ const jsonLd = structuredData ? JSON.stringify(structuredData).replace(/</g, '\\
 		{structuredData && <script type="application/ld+json" set:html={jsonLd} />}
 		<script is:inline>
 			(() => {
-				const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
+				let stored;
+				try { stored = localStorage.getItem('theme'); } catch {}
 				const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 				const theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
 				const root = document.documentElement;
@@ -128,6 +129,8 @@ const jsonLd = structuredData ? JSON.stringify(structuredData).replace(/</g, '\\
 		<script>
 			const THEME_KEY = 'theme';
 			const root = document.documentElement;
+			let hasPreference = false;
+			try { hasPreference = Boolean(localStorage.getItem(THEME_KEY)); } catch {}
 			const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
 			const getToggles = () => Array.from(document.querySelectorAll<HTMLButtonElement>('.theme-toggle'));
@@ -140,7 +143,6 @@ const jsonLd = structuredData ? JSON.stringify(structuredData).replace(/</g, '\\
 
 				root.classList.toggle('dark', isDark);
 				root.style.colorScheme = theme;
-				localStorage.setItem(THEME_KEY, theme);
 
 				if (themeColorMeta) {
 					themeColorMeta.setAttribute('content', isDark ? '#141311' : '#f6f3ec');
@@ -162,11 +164,14 @@ const jsonLd = structuredData ? JSON.stringify(structuredData).replace(/</g, '\\
 				if (!(target instanceof Element)) return;
 				const toggle = target.closest('.theme-toggle');
 				if (!toggle) return;
-				applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+				const theme = getTheme() === 'dark' ? 'light' : 'dark';
+				hasPreference = true;
+				try { localStorage.setItem(THEME_KEY, theme); } catch {}
+				applyTheme(theme);
 			});
 
 			window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-				if (localStorage.getItem(THEME_KEY)) return;
+				if (hasPreference) return;
 				applyTheme(event.matches ? 'dark' : 'light');
 			});
 		</script>

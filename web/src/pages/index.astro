@@ -16,6 +16,8 @@ import {
 } from '../data/seo';
 import { isMonochromeLogo, sectionLogoSources } from '../data/sectionLogos';
 
+const logoSymbol = (path: string) => path.replace('/logos/', '/temas.svg#').replace(/\.svg$/, '');
+
 const sectionEntries = librarySections
 	.map(getSectionPageEntry)
 	.filter((entry) => entry.section.books.length > 0);
@@ -78,7 +80,7 @@ const structuredData = createHomeStructuredData();
 
 		<main>
 			<section class="hero" aria-labelledby="hero-title">
-				<p class="hero-eyebrow animate-fade-in animate-duration-500">
+				<p class="hero-eyebrow">
 					<span><strong>{totalBooks}</strong> libros</span>
 					<span aria-hidden="true">/</span>
 					<span><strong>{totalSections}</strong> temas</span>
@@ -88,16 +90,16 @@ const structuredData = createHomeStructuredData();
 					<span><strong>0&nbsp;€</strong> siempre</span>
 				</p>
 
-				<h1 id="hero-title" class="hero-title animate-fade-in-up animate-duration-700">
+				<h1 id="hero-title" class="hero-title">
 					Libros <em>gratis</em> de programación en español
 				</h1>
 
-				<p class="hero-sub animate-fade-in-up animate-delay-100 animate-duration-700">
+				<p class="hero-sub">
 					Una biblioteca curada para leer online o descargar, sin registros ni muros de pago.
 					De JavaScript y Python a algoritmos, Git o bases de datos.
 				</p>
 
-				<div class="hero-search animate-fade-in-up animate-delay-200 animate-duration-700" data-hero-search>
+				<div class="hero-search" data-hero-search>
 					<div class="search" data-search-box>
 						<Icon name="search" size={20} />
 						<input
@@ -129,7 +131,7 @@ const structuredData = createHomeStructuredData();
 				</div>
 			</section>
 
-			<nav class="toc animate-fade-in-up animate-delay-300 animate-duration-700" id="temas" aria-labelledby="toc-title" data-toc>
+			<nav class="toc" id="temas" aria-labelledby="toc-title" data-toc>
 				<div class="toc-head">
 					<h2 class="toc-title" id="toc-title">Explora por tema</h2>
 					<p class="toc-meta">{totalSections} temas en {groups.length} áreas</p>
@@ -147,15 +149,14 @@ const structuredData = createHomeStructuredData();
 										<li>
 											<a class="toc-link" href={`#${entry.section.slug}`}>
 												{logo && (
-													<img
+													<svg
 														class:list={['section-logo', isMonochromeLogo(logo) && 'section-logo--mono']}
-														src={logo}
-														alt=""
 														width="18"
 														height="18"
-														loading="lazy"
-														decoding="async"
-													/>
+														aria-hidden="true"
+													>
+														<use href={logoSymbol(logo)} />
+													</svg>
 												)}
 												<span class="toc-name">{entry.section.title}</span>
 												<span class="toc-leader" aria-hidden="true"></span>
@@ -192,15 +193,14 @@ const structuredData = createHomeStructuredData();
 										<div class="topic-heading">
 											<span class="topic-logos" aria-hidden="true">
 												{sectionLogoSources(section.slug).map((logo) => (
-													<img
+													<svg
 														class:list={['section-logo', isMonochromeLogo(logo) && 'section-logo--mono']}
-														src={logo}
-														alt=""
 														width="28"
 														height="28"
-														loading="lazy"
-														decoding="async"
-													/>
+														aria-hidden="true"
+													>
+														<use href={logoSymbol(logo)} />
+													</svg>
 												))}
 											</span>
 											<h3 class="topic-title" id={`${section.slug}-title`}>{section.title}</h3>
@@ -218,7 +218,6 @@ const structuredData = createHomeStructuredData();
 											<BookCard
 												book={book}
 												sectionTitle={section.title}
-												sectionGroup={section.group}
 												index={index}
 												headingLevel="h4"
 												showFavorite
@@ -346,7 +345,23 @@ const structuredData = createHomeStructuredData();
 		const counts = Array.from(document.querySelectorAll<HTMLElement>('[data-results-count]'));
 		const clearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-reset-search]'));
 		const hotkeys = Array.from(document.querySelectorAll<HTMLElement>('[data-search-hotkey]'));
-		const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-group-block]'));
+
+		// El HTML ya contiene el catálogo. Indexamos su texto una sola vez, al buscar.
+		const indexLibrary = () => Array.from(document.querySelectorAll<HTMLElement>('[data-group-block]'), (group) => {
+			const area = group.querySelector('.group-title')?.textContent ?? '';
+			const topics = Array.from(group.querySelectorAll<HTMLElement>('[data-topic]'), (topic) => {
+				const name = topic.querySelector('.topic-title')?.textContent ?? '';
+				const cards = Array.from(topic.querySelectorAll<HTMLElement>('.book'), (card) => {
+					const title = card.querySelector('.book-title')?.textContent ?? '';
+					const author = card.querySelector('.book-author')?.textContent ?? '';
+					return { card, text: normalize(`${title} ${author} ${name} ${area}`) };
+				});
+				return { topic, cards };
+			});
+			return { group, topics };
+		});
+		let searchIndex: ReturnType<typeof indexLibrary> | undefined;
+
 		const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
 		const emptyQuery = document.querySelector<HTMLElement>('[data-empty-query]');
 		const heroInput = document.querySelector<HTMLInputElement>('#library-search');
@@ -364,6 +379,10 @@ const structuredData = createHomeStructuredData();
 			}
 		};
 
+		const setVisible = (element: HTMLElement, visible: boolean) => {
+			if (element.hidden === visible) element.hidden = !visible;
+		};
+
 		const applyFilters = () => {
 			const terms = normalize(query).split(/\s+/).filter(Boolean);
 			const hasQuery = terms.length > 0;
@@ -372,24 +391,24 @@ const structuredData = createHomeStructuredData();
 			pageRoot?.classList.toggle('is-searching', hasQuery);
 			toc?.toggleAttribute('hidden', hasQuery);
 
-			for (const group of groups) {
+			searchIndex ??= indexLibrary();
+			for (const { group, topics } of searchIndex) {
 				let groupVisible = 0;
 
-				for (const topic of group.querySelectorAll<HTMLElement>('[data-topic]')) {
+				for (const { topic, cards } of topics) {
 					let topicVisible = 0;
 
-					for (const card of topic.querySelectorAll<HTMLElement>('.book')) {
-						const haystack = card.dataset.search ?? '';
-						const matches = !hasQuery || terms.every((term) => haystack.includes(term));
-						card.hidden = !matches;
+					for (const { card, text } of cards) {
+						const matches = !hasQuery || terms.every((term) => text.includes(term));
+						setVisible(card, matches);
 						if (matches) topicVisible += 1;
 					}
 
-					topic.hidden = topicVisible === 0;
+					setVisible(topic, topicVisible > 0);
 					groupVisible += topicVisible;
 				}
 
-				group.hidden = groupVisible === 0;
+				setVisible(group, groupVisible > 0);
 				visibleBooks += groupVisible;
 			}
 
@@ -447,7 +466,7 @@ const structuredData = createHomeStructuredData();
 
 		// Atajo "/" para buscar
 		document.addEventListener('keydown', (event) => {
-			if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+			if (favoritesPanel?.hidden === false || event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
 			const target = event.target;
 			if (target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
 			event.preventDefault();
@@ -464,10 +483,12 @@ const structuredData = createHomeStructuredData();
 			}).observe(heroSearch);
 		}
 
-		// Compatible con la SearchAction de Google: /?q=término
+		document.querySelector('[data-sticky-toolbar] a[href="#temas"]')?.addEventListener('click', () => {
+			if (query) setQuery('');
+		});
+
 		const initialQuery = new URLSearchParams(window.location.search).get('q');
 		if (initialQuery) setQuery(initialQuery);
-		else applyFilters();
 
 		/* ── Favoritos ── */
 
@@ -476,54 +497,44 @@ const structuredData = createHomeStructuredData();
 		const favoritesList = document.querySelector<HTMLElement>('#favorites-list');
 		const favoritesEmpty = document.querySelector<HTMLElement>('[data-favorites-empty]');
 		const favoritesCount = document.querySelector<HTMLElement>('#favorites-count');
-		const favoriteButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-favorite]'));
-
-		type FavoriteBook = { title: string; author: string; href: string; external: boolean };
-		const bookLookup = new Map<string, FavoriteBook>();
-
-		favoriteButtons.forEach((button) => {
-			const bookId = button.dataset.bookId;
-			const card = button.closest('.book');
-			if (!bookId || !card) return;
-			const link = card.querySelector<HTMLAnchorElement>('.book-link');
-			bookLookup.set(bookId, {
-				title: card.querySelector('.book-title')?.textContent?.trim() ?? '',
-				author: card.querySelector('.book-author')?.textContent?.trim() ?? '',
-				href: link?.getAttribute('href') ?? '',
-				external: link?.target === '_blank',
-			});
+		const favoriteButtons = new Map<string, HTMLButtonElement>();
+		document.querySelectorAll<HTMLButtonElement>('.book-fav').forEach((button) => {
+			if (button.dataset.bookId) favoriteButtons.set(button.dataset.bookId, button);
 		});
 
-		const updateFavoritesCount = () => {
+		const updateFavoritesCount = (count: number) => {
 			if (!favoritesCount) return;
-			const count = String(getFavorites().length);
-			favoritesCount.textContent = count;
-			favoritesCount.dataset.count = count;
+			favoritesCount.textContent = String(count);
+			favoritesCount.dataset.count = String(count);
 		};
 
-		const syncFavoriteButtons = () => {
-			const favorites = getFavorites();
-			favoriteButtons.forEach((button) => {
-				const isFavorite = favorites.includes(button.dataset.bookId ?? '');
-				const title = bookLookup.get(button.dataset.bookId ?? '')?.title ?? 'este libro';
-				button.dataset.favorite = String(isFavorite);
-				button.setAttribute('aria-pressed', String(isFavorite));
-				button.setAttribute('aria-label', isFavorite ? `Quitar ${title} de favoritos` : `Guardar ${title} en favoritos`);
-				button.dataset.tooltip = isFavorite ? 'Quitar' : 'Guardar';
-			});
+		const syncFavoriteButton = (id: string, saved: boolean) => {
+			const button = favoriteButtons.get(id);
+			if (!button) return;
+			const title = button.closest('.book')?.querySelector('.book-title')?.textContent?.trim() || 'este libro';
+			button.setAttribute('aria-pressed', String(saved));
+			button.setAttribute('aria-label', saved ? `Quitar ${title} de favoritos` : `Guardar ${title} en favoritos`);
+			button.dataset.tooltip = saved ? 'Quitar' : 'Guardar';
 		};
 
 		const removeIconTemplate = document.querySelector<HTMLTemplateElement>('#favorites-remove-icon');
 
 		const renderFavoritesPanel = () => {
 			if (!favoritesList || !favoritesEmpty) return;
-			const favorites = getFavorites().filter((bookId) => bookLookup.has(bookId));
+			const favorites = getFavorites().filter((bookId) => favoriteButtons.has(bookId));
 			favoritesList.replaceChildren();
 			favoritesEmpty.hidden = favorites.length > 0;
 
 			favorites.forEach((bookId) => {
-				const book = bookLookup.get(bookId);
-				if (!book) return;
+				const card = favoriteButtons.get(bookId)?.closest('.book');
+				if (!card) return;
+				const link = card.querySelector<HTMLAnchorElement>('.book-link');
+				const book = {
+					title: card.querySelector('.book-title')?.textContent?.trim() ?? '',
+					author: card.querySelector('.book-author')?.textContent?.trim(),
+					href: link?.getAttribute('href') ?? '',
+					external: link?.target === '_blank',
+				};
 
 				const item = document.createElement('div');
 				item.className = 'favorites-item';
@@ -576,17 +587,13 @@ const structuredData = createHomeStructuredData();
 			favoritesTrigger?.focus();
 		};
 
-		favoriteButtons.forEach((button) => {
-			button.addEventListener('click', () => {
-				const bookId = button.dataset.bookId;
-				if (!bookId) return;
-				const isFavorite = toggleFavorite(bookId);
-				const animation = isFavorite ? 'animate-heartbeat' : 'animate-pop';
-				button.classList.remove('animate-heartbeat', 'animate-pop');
-				void button.offsetWidth;
-				button.classList.add(animation);
-				window.setTimeout(() => button.classList.remove(animation), 700);
-			});
+		document.getElementById('biblioteca')?.addEventListener('click', (event) => {
+			if (!(event.target instanceof Element)) return;
+			const button = event.target.closest<HTMLButtonElement>('.book-fav');
+			if (!button?.dataset.bookId) return;
+			const saved = toggleFavorite(button.dataset.bookId);
+			button.classList.remove('animate-heartbeat', 'animate-pop');
+			button.classList.add(saved ? 'animate-heartbeat' : 'animate-pop');
 		});
 
 		favoritesTrigger?.addEventListener('click', openFavorites);
@@ -615,13 +622,18 @@ const structuredData = createHomeStructuredData();
 			}
 		});
 
-		document.addEventListener('favorites-changed', () => {
-			syncFavoriteButtons();
-			updateFavoritesCount();
-			if (favoritesPanel && !favoritesPanel.hidden) renderFavoritesPanel();
+		document.addEventListener('favorites-changed', (event) => {
+			const { changedBookId, favorites } = (event as CustomEvent<{ changedBookId: string; favorites: string[] }>).detail;
+			syncFavoriteButton(changedBookId, favorites.includes(changedBookId));
+			updateFavoritesCount(favorites.length);
+			if (favoritesPanel && !favoritesPanel.hidden) {
+				renderFavoritesPanel();
+				favoritesPanel.querySelector<HTMLButtonElement>('.favorites-head [data-favorites-close]')?.focus();
+			}
 		});
 
-		syncFavoriteButtons();
-		updateFavoritesCount();
+		const saved = getFavorites();
+		saved.forEach((id) => syncFavoriteButton(id, true));
+		updateFavoritesCount(saved.length);
 	</script>
 </Layout>

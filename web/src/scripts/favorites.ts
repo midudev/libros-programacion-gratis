@@ -1,3 +1,4 @@
+let sessionFavorites: string[] | undefined;
 const STORAGE_KEY = 'librosgratis-favorites';
 
 export interface FavoritesAPI {
@@ -7,9 +8,11 @@ export interface FavoritesAPI {
 }
 
 export function getFavorites(): string[] {
+  if (sessionFavorites) return [...sessionFavorites];
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
+    const favorites: unknown = stored ? JSON.parse(stored) : [];
+    return Array.isArray(favorites) ? favorites.filter((id) => typeof id === 'string') : [];
   } catch {
     return [];
   }
@@ -18,19 +21,24 @@ export function getFavorites(): string[] {
 export function toggleFavorite(bookId: string): boolean {
   const favorites = getFavorites();
   const index = favorites.indexOf(bookId);
-  
+
   if (index === -1) {
     favorites.push(bookId);
   } else {
     favorites.splice(index, 1);
   }
-  
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-  
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+    sessionFavorites = undefined;
+  } catch {
+    sessionFavorites = favorites;
+  }
+
   document.dispatchEvent(new CustomEvent('favorites-changed', {
     detail: { favorites, changedBookId: bookId }
   }));
-  
+
   return index === -1;
 }
 

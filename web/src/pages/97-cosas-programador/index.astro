@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import '../../styles/advice.css';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import Icon from '../../components/Icon.astro';
@@ -110,13 +111,13 @@ const structuredData = {
 
 			<section class="page-hero" aria-labelledby="advice-book-title">
 				<div>
-					<p class="eyebrow eyebrow--accent animate-fade-in animate-duration-500">Kevlin Henney y colaboradores</p>
-					<h1 id="advice-book-title" class="animate-fade-in-up animate-duration-700">{programmer97ThingsMeta.title}</h1>
-					<p class="page-hero-lead animate-fade-in-up animate-delay-100 animate-duration-700">
+					<p class="eyebrow eyebrow--accent">Kevlin Henney y colaboradores</p>
+					<h1 id="advice-book-title">{programmer97ThingsMeta.title}</h1>
+					<p class="page-hero-lead">
 						Los {programmer97ThingsAdvice.length} consejos del libro, traducidos al español. Cada uno se lee
 						en unos minutos y tiene su propia página.
 					</p>
-					<ul class="meta-list animate-fade-in-up animate-delay-200" aria-label="Resumen del libro">
+					<ul class="meta-list" aria-label="Resumen del libro">
 						<li><strong>{programmer97ThingsAdvice.length}</strong> consejos</li>
 						<li>Lectura online</li>
 						<li>Licencia CC BY 3.0</li>

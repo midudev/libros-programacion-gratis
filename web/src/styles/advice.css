@@ -1,0 +1,324 @@
+/* ── 97 cosas ── */
+
+.advice-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0.5rem;
+}
+
+.advice-card {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    translate 150ms var(--ease);
+}
+
+.advice-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+  translate: 0 -2px;
+}
+
+.advice-card-number {
+  padding-top: 0.2rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.advice-card-title {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.advice-card:hover .advice-card-title {
+  color: var(--accent);
+}
+
+.advice-card-author {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.advice-article {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 3.5rem) 0 1rem;
+}
+
+.advice-article-header {
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.advice-article-header h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.advice-byline {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+}
+
+.advice-content {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 1.7vw, 1.25rem);
+  line-height: 1.7;
+  hanging-punctuation: first last;
+  text-wrap: pretty;
+}
+
+.advice-content > *:first-child {
+  margin-top: 0;
+}
+
+.advice-content > *:last-child {
+  margin-bottom: 0;
+}
+
+.advice-content p,
+.advice-content ul,
+.advice-content ol,
+.advice-content blockquote,
+.advice-content pre,
+.advice-content table,
+.advice-content .highlight {
+  margin: 1.1em 0;
+}
+
+.advice-content > p:first-of-type {
+  font-size: 1.15em;
+  line-height: 1.55;
+}
+
+.advice-content a {
+  text-decoration: underline;
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.advice-content a:hover {
+  text-decoration-color: currentColor;
+}
+
+.advice-content strong {
+  font-weight: 600;
+}
+
+.advice-content em,
+.advice-content .advice-soft-emphasis {
+  font-style: italic;
+}
+
+.advice-content .advice-key-term {
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 20%, transparent) 62%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.advice-content ul,
+.advice-content ol {
+  padding-left: 1.3em;
+}
+
+.advice-content ul {
+  list-style: disc;
+}
+
+.advice-content ol {
+  list-style: decimal;
+}
+
+.advice-content li {
+  padding-left: 0.2em;
+}
+
+.advice-content li + li {
+  margin-top: 0.4em;
+}
+
+.advice-content li::marker {
+  color: var(--accent);
+}
+
+.advice-content blockquote {
+  padding: 0.1em 0 0.1em 1.25em;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.advice-content blockquote p {
+  margin: 0;
+}
+
+.advice-content code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--paper-sunk);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+}
+
+.advice-content pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  line-height: 1.6;
+}
+
+.advice-content pre code {
+  display: block;
+  min-width: max-content;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8125rem;
+  tab-size: 2;
+}
+
+.advice-content .highlight pre {
+  margin: 0;
+}
+
+.advice-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.advice-content th,
+.advice-content td {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.advice-content th {
+  background: var(--paper-sunk);
+  font-weight: 600;
+}
+
+.advice-content img {
+  max-width: min(100%, 520px);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.advice-attribution {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.advice-attribution p {
+  margin: 0;
+}
+
+.advice-attribution a {
+  text-decoration: underline;
+  color: var(--ink-soft);
+  text-underline-offset: 3px;
+}
+
+.advice-pagination {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-width: 44rem;
+  margin: 2.5rem auto 0;
+}
+
+.advice-pagination a {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+
+.advice-pagination a:hover {
+  border-color: var(--line-strong);
+}
+
+.advice-pagination a[rel='next'] {
+  text-align: right;
+}
+
+.advice-pagination small {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.advice-pagination span {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.advice-pagination a:hover span {
+  color: var(--accent);
+}
+
+.advice-pagination-index {
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .advice-pagination {
+    grid-template-columns: 1fr;
+  }
+
+  .advice-pagination > span {
+    display: none;
+  }
+
+  .advice-pagination a[rel='next'] {
+    text-align: left;
+  }
+}

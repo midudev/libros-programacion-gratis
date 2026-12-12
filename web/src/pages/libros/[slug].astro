@@ -74,7 +74,7 @@ const plural = (count: number, singular: string, pluralForm: string) =>
 			</nav>
 
 			<section class="page-hero" aria-labelledby="topic-title">
-				<div class="animate-fade-in-up animate-duration-700">
+				<div>
 					<p class="eyebrow eyebrow--accent">{section.group}</p>
 					<h1 id="topic-title">{pageHeading}</h1>
 					<p class="page-hero-lead">{entry.intro}</p>
@@ -109,7 +109,7 @@ const plural = (count: number, singular: string, pluralForm: string) =>
 
 				<div class="book-grid">
 					{section.books.map((book, index) => (
-						<BookCard book={book} sectionTitle={section.title} sectionGroup={section.group} index={index} />
+						<BookCard book={book} sectionTitle={section.title} index={index} />
 					))}
 				</div>
 			</section>
