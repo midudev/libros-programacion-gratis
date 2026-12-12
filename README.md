@@ -4,27 +4,27 @@ Biblioteca viva de libros y guías gratuitas de programación en español. El ca
 
 - Web: [librosgratis.dev](https://librosgratis.dev)
 - Repositorio fuente original: [midudev/libros-programacion-gratis](https://github.com/midudev/libros-programacion-gratis)
-- Total actual: 308 recursos en 42 secciones
+- Total actual: 333 recursos en 43 secciones
 
 ## Categorías
 
-- Fundamentos: 52 recursos en 6 secciones
+- Fundamentos: 65 recursos en 6 secciones
 - Desarrollo web: 11 recursos en 1 sección
-- Lenguajes: 164 recursos en 21 secciones
+- Lenguajes: 172 recursos en 22 secciones
 - Plataformas: 5 recursos en 1 sección
-- Frameworks: 22 recursos en 5 secciones
-- Herramientas: 31 recursos en 5 secciones
-- Bases de datos: 13 recursos en 2 secciones
-- IA y datos: 10 recursos en 1 sección
+- Frameworks: 21 recursos en 5 secciones
+- Herramientas: 33 recursos en 5 secciones
+- Bases de datos: 14 recursos en 2 secciones
+- IA y datos: 12 recursos en 1 sección
 
 ## Índice
 
-- [Generales](#generales) · 8
-- [Algoritmos y estructuras de datos](#algoritmos) · 18
+- [Generales](#generales) · 12
+- [Algoritmos y estructuras de datos](#algoritmos) · 19
 - [HTML y CSS](#html-css) · 11
 - [JavaScript](#javascript) · 23
 - [TypeScript](#typescript) · 9
-- [Python](#python) · 19
+- [Python](#python) · 21
 - [Ruby](#ruby) · 6
 - [Rust](#rust) · 7
 - [Blockchain](#blockchain) · 7
@@ -32,30 +32,31 @@ Biblioteca viva de libros y guías gratuitas de programación en español. El ca
 - [Haskell](#haskell) · 4
 - [Golang](#golang) · 4
 - [Kotlin](#kotlin) · 3
+- [Dart](#dart) · 2
 - [Android](#android) · 5
-- [C](#c) · 6
+- [C](#c) · 7
 - [C++](#cplusplus) · 9
-- [C#](#csharp) · 6
-- [Java](#java) · 13
+- [C#](#csharp) · 8
+- [Java](#java) · 14
 - [R](#r) · 17
 - [React](#react) · 5
 - [Qwik](#qwik) · 1
 - [Node.js](#nodejs) · 4
-- [Angular](#angular) · 7
+- [Angular](#angular) · 6
 - [Django](#django) · 5
 - [Git](#git) · 8
-- [Docker](#docker) · 7
-- [Linux y terminal](#linux) · 8
-- [SQL](#sql) · 9
+- [Docker](#docker) · 8
+- [Linux y terminal](#linux) · 9
+- [SQL](#sql) · 10
 - [NoSQL](#nosql) · 4
-- [Sistemas operativos](#sistemas-operativos) · 3
-- [Inteligencia Artificial](#ia) · 11
-- [Metodologías de desarrollo](#metodologias) · 11
+- [Sistemas operativos](#sistemas-operativos) · 5
+- [Inteligencia Artificial](#ia) · 12
+- [Metodologías de desarrollo](#metodologias) · 16
 - [Ensamblador](#ensamblador) · 5
 - [Erlang](#erlang) · 2
 - [LaTeX](#latex) · 6
 - [Lisp](#lisp) · 3
-- [Matemáticas](#matematicas) · 7
+- [Matemáticas](#matematicas) · 8
 - [Perl](#perl) · 4
 - [Raku](#raku) · 3
 - [Scala](#scala) · 3
@@ -76,6 +77,10 @@ Para abrir apetito, mejorar criterio y aprender a pensar mejor como programador.
 - [Cómo ser un Programador: Versión Comunitaria](https://braydie.gitbook.io/how-to-be-a-programmer/es) — Robert L. Read y comunidad · HTML
 - [Producir Software de Código Abierto](https://producingoss.com/es/) — Karl Fogel · HTML
 - [Patrones de diseño](https://refactoring.guru/es/design-patterns) — Alexander Shvets (Refactoring.Guru) · HTML
+- [Software libre para una sociedad libre](https://www.gnu.org/philosophy/fsfs/free_software.es.pdf) — Richard M. Stallman · PDF
+- [Redes inalámbricas en los países en desarrollo](https://wndw.net/pdf/wndw3-es/wndw3-es-ebook.pdf) — Proyecto WNDW · PDF
+- [Fundamentos de la programación de videojuegos](https://www.facundosuarez.com/textos/Fundamentos_de_la_Programacion_de_Videojuegos-Facundo_Suarez.pdf) — Facundo Nicolás Suárez · PDF
+- [The Book of Shaders (en español)](https://thebookofshaders.com/?lan=es) — Patricio Gonzalez Vivo · HTML
 
 ## Algoritmos y estructuras de datos
 
@@ -101,6 +106,7 @@ Lógica, pseudocódigo, POO, análisis de algoritmos y estructuras para resolver
 - [Solución de problemas con algoritmos y estructuras de datos usando Python](https://runestone.academy/ns/books/published/pythoned/index.html) — Brad Miller, David Ranum, traducido por Mauricio Orozco-Alzate · HTML
 - [Teoría de la computación: lenguajes, autómatas, gramáticas](https://repositorio.unal.edu.co/bitstreams/b3b03b26-7f74-43f4-91da-4e3b5090354a/download) — Rodrigo De Castro Korgi · PDF
 - [Análisis y diseño de algoritmos y tipos de datos](https://idus.us.es/bitstreams/47960689-7167-4a26-bc2f-fdec88564b1b/download) — Miguel Toro Bonilla · PDF
+- [Algoritmia para no informáticos: aprende a resolver problemas antes de programarlos](https://oa.upm.es/98413/1/Libro_Algoritmia_AF_Fin.pdf) — Ángel Fidalgo Blanco · PDF
 
 ## HTML y CSS
 
@@ -191,6 +197,8 @@ Automatización, análisis y backend con una curva de entrada muy amable.
 - [Manual de Python](https://aprendeconalf.es/python-manual/) — Alfredo Sánchez Alberca · HTML, PDF, EPUB
 - [Aprende Python desde cero a experto](https://leanpub.com/aprende-python) — Jon Vadillo Romero · PDF, EPUB
 - [Aprendiendo a Programar en Python con mi Computador](https://open.umn.edu/opentextbooks/textbooks/512) — Sergio Rojas, Héctor Fernández, Juan Carlos Ruiz · PDF
+- [Fundamentos de programación con Python](https://publicaciones.espoch.edu.ec/docs/books/2026-04-23-020836-Libro%203.pdf) — Patricio Xavier Moreno Vallejo, Gisel Katerine Bastidas Guacho, María Elena Vallejo Sanaguano · PDF
+- [Python para estudiantes de computación](https://mariosky.github.io/python-book/index.html) — José Mario García Valdez · HTML
 
 ## Ruby
 
@@ -283,6 +291,15 @@ Android moderno y una sintaxis muy agradable para aplicaciones robustas.
 - [Kotlin](https://librosgratis.dev/books/kotlin-stackoverflow-docs.pdf) — Stack Overflow Documentation · PDF, EPUB
 - [Kotlin Ya](https://www.tutorialesprogramacionya.com/kotlinya/) — Diego Moisset · HTML
 
+## Dart
+
+<a id="dart"></a>
+
+Lenguaje de Google para aplicaciones multiplataforma con Flutter, rápido y expresivo.
+
+- [Programación estructurada y orientada a objetos con Dart](https://libros.ucol.mx/index.php/dgp/es/catalog/book/268) — Walter Alexander Mata López, Mónica Cobián Alvarado, Armando Román Gallardo, José Román Herrera Morales · PDF
+- [Aprendiendo Dart](https://alxgcrz.com/dart.html) — Alex García · HTML
+
 ## Android
 
 <a id="android"></a>
@@ -307,6 +324,7 @@ Fundamentos de bajo nivel, memoria y pensamiento cercano al sistema.
 - [Aprenda lenguaje ANSI C como si estuviera en primero](https://web.archive.org/web/20181009091710/http://www4.tecnun.es:80/asignaturas/Informat1/AyudaInf/aprendainf/ansic/leng_c.pdf) — Javier García de Jalón y otros (Tecnun) · PDF
 - [Programación en C (WikiLibros)](https://es.wikibooks.org/wiki/Programaci%C3%B3n_en_C) — WikiLibros · HTML
 - [Programación en C para principiantes](https://raw.githubusercontent.com/gorkau/Libro-Programacion-en-C/master/programacion-c-principiantes-gorka-urrutia.pdf) — Gorka Urrutia · PDF
+- [Programación E1201: curso de grado](https://libros.unlp.edu.ar/index.php/unlp/catalog/download/1737/1715/5581-1) — Pablo A. García, Marcelo A. Haberman, Federico N. Guerrero (coords.) · PDF
 
 ## C++
 
@@ -336,6 +354,8 @@ Programación moderna sobre .NET, desde consola hasta backend web.
 - [Documentación de C#](https://learn.microsoft.com/es-es/dotnet/csharp/) — Microsoft · HTML
 - [Microservicios de .NET: Arquitectura para aplicaciones .NET en contenedor](https://learn.microsoft.com/es-es/dotnet/architecture/microservices/) — Cesar de la Torre, Bill Wagner, Mike Rousos · HTML
 - [C# Ya](https://www.tutorialesprogramacionya.com/csharpya/) — Diego Moisset · HTML
+- [Diseño de aplicaciones web modernas con ASP.NET Core y Azure](https://learn.microsoft.com/es-es/dotnet/architecture/modern-web-apps-azure/) — Steve Smith · HTML
+- [Blazor para desarrolladores de ASP.NET Web Forms](https://learn.microsoft.com/es-es/dotnet/architecture/blazor-for-web-forms-developers/) — Daniel Roth, Jeff Fritz, Taylor Southwick, Scott Addie, Steve Smith · HTML
 
 ## Java
 
@@ -356,6 +376,7 @@ Una base muy sólida para aprender orientación a objetos y ecosistemas empresar
 - [Tutorial introducción a Maven 3](http://static1.1.sqspcdn.com/static/f/923743/15025126/1320942755733/Tutorial_de_Maven_3_Erick_Camacho.pdf) — Erick Camacho · PDF
 - [Fundamentos de programación: Java](https://idus.us.es/bitstreams/ced144f3-4dfb-473f-9442-27757d55e022/download) — Miguel Toro Bonilla · PDF
 - [Introducción a Java](https://www.nachocabanes.com/fich/descargar.php?nombre=java040.pdf) — Nacho Cabanes · PDF
+- [Aprender y practicar lenguaje de programación Java](https://libros.uat.edu.mx/index.php/librosuat/catalog/download/319/302/1263) — José Rafael Baca Pumarejo, Vicente Villanueva Hernández · PDF
 
 ## R
 
@@ -465,6 +486,7 @@ Contenedores, imágenes, Kubernetes y flujos reproducibles para desarrollo y des
 - [Introducción a Kubernetes](https://github.com/iesgn/curso_kubernetes_cep) — Alberto Molina Coballes, José Domingo Muñoz Rodríguez · HTML
 - [Curso de Podman](https://github.com/josedom24/curso_podman_ow) — José Domingo Muñoz Rodríguez · HTML
 - [Documentación de Kubernetes](https://kubernetes.io/es/docs/home/) — The Kubernetes Authors · HTML _Algunas páginas siguen en inglés y aparecen marcadas como (EN)._
+- [Guía Docker](https://denuczi.github.io/guia-docker) — Ignacio Sanguina · HTML
 
 ## Linux y terminal
 
@@ -480,6 +502,7 @@ Sistema, shell y fundamentos para moverte con soltura en entornos Unix.
 - [La Terminal de Unix](https://swcarpentry.github.io/shell-novice-es/) — Software Carpentry · HTML
 - [Administración de sistemas GNU/Linux](https://openaccess.uoc.edu/handle/10609/60688) — Josep Jorba Esteve, Remo Suppi Boldrito · PDF
 - [Administración avanzada del sistema operativo GNU/Linux](https://openaccess.uoc.edu/handle/10609/60686) — Josep Jorba Esteve, Remo Suppi Boldrito · PDF
+- [Guía del nuevo desarrollador de Debian](https://www.debian.org/doc/manuals/maint-guide/index.es.html) — Josip Rodin, Osamu Aoki y colaboradores · HTML, PDF
 
 ## SQL
 
@@ -496,6 +519,7 @@ Consultas, modelado y fundamentos imprescindibles para cualquier stack.
 - [Bases de datos relacionales. Un enfoque aplicado y orientado a resultados de aprendizaje](https://libros.unimagdalena.edu.co/bases-de-datos-relacionales-0fm4w.html) — Ernesto Galvis Lista, Alexander Bustamante Martínez · PDF, EPUB
 - [Bases de Datos](https://josejuansanchez.org/bd/) — José Juan Sánchez Hernández · HTML, PDF
 - [Guía de Administración Básica de PostgreSQL](https://github.com/lesandie/guia-postgres) — Diego Nieto · HTML
+- [Guía de bases de datos](https://learn-stack-seven.vercel.app/guides/database/) — Juan Jara · HTML
 
 ## NoSQL
 
@@ -517,6 +541,8 @@ Procesos, memoria, archivos y concurrencia para entender qué hay debajo del sta
 - [Sistemas Operativos](https://librosgratis.dev/books/sistemas-operativos-wolf.pdf) — Gunnar Wolf, Esteban Ruiz, Federico Bergero, Erwin Meza · PDF, EPUB
 - [Fundamentos de Sistemas Operativos: una aproximación práctica usando Linux](https://honecomp.github.io/librossoo.html) — Enrique Soriano Salvador, Gorka Guardiola Múzquiz · PDF, EPUB
 - [Introducción a los Sistemas Operativos](https://github.com/dperalta86/Libro-Sistemas-Operativos/releases/latest/download/Introduccion_a_los_Sistemas_Operativos.pdf) — Daniel Isaías Peralta · PDF
+- [Scripts en PowerShell: Guía para principiantes](https://somebooks.es/scripts-powershell-guia-principiantes/) — Pedro Ruiz · HTML
+- [Manual de FreeBSD](https://docs.freebsd.org/es/books/handbook/) — Proyecto de Documentación de FreeBSD · HTML
 
 ## Inteligencia Artificial
 
@@ -535,6 +561,7 @@ Aprendizaje automático, LLMs, agentes y razonamiento computacional.
 - [Métodos predictivos de aprendizaje estadístico](https://rubenfcasal.github.io/aprendizaje_estadistico/) — Rubén Fernández Casal, Julián Costa, Manuel Oviedo · HTML
 - [Elements of AI](https://course.elementsofai.com/es/) — Universidad de Helsinki y MinnaLearn · HTML
 - [El Developer Agéntico](https://domini-code.github.io/el-developer-agentico/) — Bezael Pérez (Dominicode) · HTML, PDF, EPUB
+- [Lógica difusa: una introducción práctica](https://www.esi.uclm.es/www/cglez/media/downloads/docencia/2011_Softcomputing/LogicaDifusa.pdf) — Carlos González Morcillo · PDF
 
 ## Metodologías de desarrollo
 
@@ -553,6 +580,11 @@ Scrum, XP y prácticas de equipo para construir software de forma sostenible.
 - [Kanban y Scrum: obteniendo lo mejor de ambos](https://www.proyectalis.com/documentos/KanbanVsScrum_Castellano_FINAL-printed.pdf) — Henrik Kniberg, Mattias Skarin · PDF
 - [Ingeniería del software](https://openaccess.uoc.edu/handle/10609/69245) — J. Pradel, J. A. Raya y otros (UOC) · PDF
 - [The Twelve-Factor App](https://12factor.net/es/) — Adam Wiggins y otros · HTML
+- [Historias de usuario](https://www.scrummanager.com/files/scrum_manager_historias_usuario.pdf) — Alexander Menzinsky, Gertrudis López, Juan Palacio, Miguel Ángel Sobrino, Rubén Álvarez, Verónica Rivas · PDF
+- [Product Owner: dirección de producto en equipos ágiles con IA](https://scrummanager.com/syllabus/product-owner/es) — Scrum Manager · PDF
+- [Agile Bedrock: gestión ágil de equipos del conocimiento con asistencia inteligente](https://scrummanager.com/syllabus/agile-bedrock/es) — Scrum Manager · PDF
+- [Descubriendo Agile Contracts: una aproximación a los contratos ágiles](https://scrummanager.com/files/research/Descubriendo_Agile_Contracts.pdf) — Scrum Manager · PDF
+- [La guía oficial del método Kanban](https://kanban.university/wp-content/uploads/2024/03/The-Official-Kanban-Guide_Spanish.pdf) — Kanban University · PDF
 
 ## Ensamblador
 
@@ -611,6 +643,7 @@ Herramientas matemáticas aplicadas a la programación y la ciencia de datos.
 - [Teoría de Números: ejemplos y algoritmos](https://tecdigital.tec.ac.cr/servicios/revistamatematica/libros/universitaria/algebra/teoria-de-numeros-2014/libro.pdf) — Walter Mora F. · PDF
 - [Introducción a los Métodos Numéricos: implementaciones en R](https://tecdigital.tec.ac.cr/servicios/revistamatematica/libros/universitaria/analisis/metodos-numericos-2015/libro.pdf) — Walter Mora F. · PDF
 - [Métodos numéricos con Python](https://alejandria.poligran.edu.co/handle/10823/3103) — D. Arévalo, M. Á. Bernal, J. A. Posada · PDF
+- [Matemáticas en Lean4](https://raw.githubusercontent.com/jaalonso/Matematicas_en_Lean4/main/Matematicas_en_Lean4.pdf) — José A. Alonso Jiménez · PDF
 
 ## Perl
 
