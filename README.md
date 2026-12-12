@@ -4,7 +4,7 @@ Biblioteca viva de libros y guías gratuitas de programación en español. El ca
 
 - Web: [librosgratis.dev](https://librosgratis.dev)
 - Repositorio fuente original: [midudev/libros-programacion-gratis](https://github.com/midudev/libros-programacion-gratis)
-- Total actual: 333 recursos en 43 secciones
+- Total actual: 334 recursos en 43 secciones
 
 ## Categorías
 
@@ -14,7 +14,7 @@ Biblioteca viva de libros y guías gratuitas de programación en español. El ca
 - Plataformas: 5 recursos en 1 sección
 - Frameworks: 21 recursos en 5 secciones
 - Herramientas: 33 recursos en 5 secciones
-- Bases de datos: 14 recursos en 2 secciones
+- Bases de datos: 15 recursos en 2 secciones
 - IA y datos: 12 recursos en 1 sección
 
 ## Índice
@@ -47,7 +47,7 @@ Biblioteca viva de libros y guías gratuitas de programación en español. El ca
 - [Git](#git) · 8
 - [Docker](#docker) · 8
 - [Linux y terminal](#linux) · 9
-- [SQL](#sql) · 10
+- [SQL](#sql) · 11
 - [NoSQL](#nosql) · 4
 - [Sistemas operativos](#sistemas-operativos) · 5
 - [Inteligencia Artificial](#ia) · 12
@@ -520,6 +520,7 @@ Consultas, modelado y fundamentos imprescindibles para cualquier stack.
 - [Bases de Datos](https://josejuansanchez.org/bd/) — José Juan Sánchez Hernández · HTML, PDF
 - [Guía de Administración Básica de PostgreSQL](https://github.com/lesandie/guia-postgres) — Diego Nieto · HTML
 - [Guía de bases de datos](https://learn-stack-seven.vercel.app/guides/database/) — Juan Jara · HTML
+- [Aprende SQL](https://www.aprendesql.dev/) — Miguel Ángel Durán (midudev) · HTML
 
 ## NoSQL
 

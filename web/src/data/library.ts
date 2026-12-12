@@ -2171,6 +2171,13 @@ export const librarySections: LibrarySection[] = [
         author: 'Juan Jara',
         formats: ['HTML'],
       },
+      {
+        id: 'aprende-sql-midudev',
+        title: 'Aprende SQL',
+        href: 'https://www.aprendesql.dev/',
+        author: 'Miguel Ángel Durán (midudev)',
+        formats: ['HTML'],
+      },
     ],
   },
   {
