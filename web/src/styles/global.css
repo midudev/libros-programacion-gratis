@@ -492,7 +492,7 @@ img {
 .hero {
   display: grid;
   justify-items: center;
-  padding: clamp(2.75rem, 8vw, 5.5rem) 0 clamp(1.75rem, 4vw, 2.75rem);
+  padding: clamp(1.75rem, 4vw, 2.75rem) 0 2rem;
   text-align: center;
 }
 
@@ -502,7 +502,7 @@ img {
   justify-content: center;
   align-items: center;
   gap: 0.35rem 0.6rem;
-  margin: 0 0 1.4rem;
+  margin: 0 0 1rem;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -523,7 +523,7 @@ img {
   max-width: 20ch;
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+  font-size: clamp(2.35rem, 5.6vw, 3.8rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -547,8 +547,8 @@ img {
 }
 
 .hero-sub {
-  max-width: 44ch;
-  margin: 1.35rem 0 0;
+  max-width: 59ch;
+  margin: 0.85rem 0 0;
   color: var(--ink-soft);
   font-size: clamp(1rem, 1.7vw, 1.125rem);
   line-height: 1.55;
@@ -558,7 +558,7 @@ img {
 .hero-search {
   width: 100%;
   max-width: 640px;
-  margin-top: 2.1rem;
+  margin-top: 1.5rem;
 }
 
 .hero-suggestions {
@@ -574,6 +574,22 @@ img {
 
 .hero-suggestions > span {
   margin-right: 0.2rem;
+}
+
+/* Deja los lomos a la vista también en pantallas de poca altura. */
+@media (min-width: 900px) and (max-height: 940px) {
+  .hero {
+    padding-block: 1.5rem 1.25rem;
+  }
+
+  .hero-title {
+    max-width: none;
+    font-size: min(4.5vw, 3.25rem);
+  }
+
+  .hero-search {
+    margin-top: 1rem;
+  }
 }
 
 .suggestion {
@@ -2102,6 +2118,18 @@ a.favorites-item-title:hover {
     width: 30px;
     height: 30px;
     border-radius: 8px;
+  }
+
+  .hero {
+    padding-block: 1.25rem;
+  }
+
+  .hero-extra {
+    display: none;
+  }
+
+  .hero-search {
+    margin-top: 1rem;
   }
 
   .brand-name {

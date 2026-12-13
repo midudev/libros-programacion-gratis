@@ -1,0 +1,413 @@
+---
+import { allBooks, getLocalPdfBook } from '../data/library';
+import { logoSymbol, sectionLogoSources } from '../data/sectionLogos';
+import Icon from './Icon.astro';
+
+// En los lomos usamos las letras originales sin el recuadro de color.
+const lettering: Record<string, string> = {
+	javascript: '/logos/javascript-letters.svg',
+	typescript: '/logos/typescript-letters.svg',
+};
+
+const picks = [
+	{ id: '100cosasdev', cloth: '#a3422c', logo: '/logos/100cosas.svg' },
+	{ id: 'aprende-javascript-midudev', cloth: '#e2b451', light: true },
+	{ id: 'preguntas-de-entrevista-de-react-js', cloth: '#265953' },
+	{ id: 'aprende-sql-midudev', cloth: '#e1d3b3', light: true, logo: '/logos/aprendesql.svg' },
+	{ id: 'think-python-en-espanol', cloth: '#2c5069' },
+	{ id: 'pro-git', cloth: '#414837' },
+	{ id: 'comprehensive-rust', cloth: '#843e32' },
+	{ id: 'typescript-para-principiantes', cloth: '#285583' },
+	{ id: 'go-en-espanol', cloth: '#323e48' },
+	{ id: 'introduccion-a-docker', cloth: '#476860' },
+	{ id: 'problemas-y-algoritmos', cloth: '#663846' },
+	{ id: 'python-para-todos', cloth: '#2c5069' },
+	{ id: 'javascript-inspirate', cloth: '#e2b451', light: true },
+	{ id: 'react-de-aprendiz-a-maestro', cloth: '#265953' },
+	{ id: 'apuntes-basicos-de-sql', cloth: '#e1d3b3', light: true },
+].map((pick) => {
+	const book = allBooks.find(({ id }) => id === pick.id);
+	if (!book) throw new Error(`Libro destacado desconocido: ${pick.id}`);
+	const logo = pick.logo ?? lettering[book.slug] ?? sectionLogoSources(book.slug)[0];
+	const pdf = getLocalPdfBook(book);
+	const href = pdf?.readerPath ?? book.href;
+	const thick = book.title.length > 23 || (book.author?.length ?? 0) > 32;
+	return { ...pick, book, pdf, href, thick, external: /^https?:/.test(href), symbol: logoSymbol(logo) };
+});
+---
+
+<section class="featured" aria-labelledby="featured-title">
+	<header>
+		<h2 id="featured-title" class="toc-title">Libros destacados</h2>
+		<p class="toc-meta">Pulsa un lomo para ver la portada</p>
+		<div class="controls" hidden>
+			<button type="button" aria-label="Libros anteriores"><Icon name="chevron-left" /></button>
+			<button type="button" aria-label="Libros siguientes"><Icon name="chevron-right" /></button>
+		</div>
+	</header>
+
+	<div class="shelf">
+		{picks.map(({ book, pdf, href, external, symbol, cloth, light, thick }) => (
+			<div class:list={['volume', { light, thick }]} style={`--cloth: ${cloth}`}>
+				<button type="button" class="toggle" aria-expanded="false" aria-controls={`cover-${book.id}`}>
+					<span class="spine">
+						<span class="lettering">
+							<span class="title">{book.title}</span>
+							<span class="author">{book.author}</span>
+						</span>
+						<svg class="logo" width="26" height="26" aria-hidden="true"><use href={symbol} /></svg>
+					</span>
+					<span class="close"><Icon name="x" size={18} /></span>
+				</button>
+				<div class="front" id={`cover-${book.id}`} inert>
+					<svg class="logo" width="30" height="30" aria-hidden="true"><use href={symbol} /></svg>
+					<h3>{book.title}</h3>
+					<p>{book.author}</p>
+					<div class="motif"></div>
+					<a
+						class="read"
+						href={href}
+						target={external ? '_blank' : undefined}
+						rel={external ? 'nofollow noreferrer' : undefined}
+						aria-label={`Leer ${book.title}`}
+					>
+						<Icon name={external ? 'arrow-up-right' : 'read'} size={17} /> Leer ahora
+					</a>
+					{pdf && <div class="formats">
+						<a href={pdf.downloadPath} aria-label={`Descargar ${book.title} en PDF`}>
+							<Icon name="download" size={15} /> PDF
+						</a>
+						{pdf.epubHref && (
+							<a href={pdf.epubHref} download={pdf.epubFileName} aria-label={`Descargar ${book.title} en EPUB`}>
+								<Icon name="download" size={15} /> EPUB
+							</a>
+						)}
+						{book.href !== pdf.pdfHref && (
+							<a href={book.href} target="_blank" rel="nofollow noreferrer" aria-label={`Leer ${book.title} en la web`}>
+								Web <Icon name="arrow-up-right" size={15} />
+							</a>
+						)}
+					</div>}
+				</div>
+			</div>
+		))}
+	</div>
+</section>
+
+<script>
+	const shelf = document.querySelector<HTMLElement>('.shelf')!;
+	const controls = document.querySelector<HTMLElement>('.featured .controls')!;
+	const [previous, next] = controls.querySelectorAll('button');
+	const volumes = shelf.querySelectorAll<HTMLElement>('.volume');
+	let current: HTMLElement | undefined;
+
+	function toggle(volume: HTMLElement, open: boolean) {
+		volume.querySelector('button')!.setAttribute('aria-expanded', String(open));
+		volume.querySelector<HTMLElement>('.front')!.inert = !open;
+		volume.classList.toggle('open', open);
+	}
+
+	for (const volume of volumes) {
+		const button = volume.querySelector('button')!;
+		button.addEventListener('click', () => {
+			if (current) toggle(current, false);
+			current = current === volume ? undefined : volume;
+			if (current) {
+				toggle(current, true);
+				volume.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+			}
+		});
+	}
+
+	shelf.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && current) {
+			current.querySelector('button')!.focus();
+			toggle(current, false);
+			current = undefined;
+		}
+	});
+
+	let fade = 0;
+	function updateEdges() {
+		const maxScroll = shelf.scrollWidth - shelf.clientWidth;
+		const left = shelf.scrollLeft;
+		const right = maxScroll - left;
+		controls.hidden = maxScroll <= 0;
+		previous.disabled = left < 1;
+		next.disabled = right < 1;
+
+		// El degradado desaparece progresivamente al llegar a cada extremo.
+		shelf.style.setProperty('--fade-left', previous.disabled ? '0px' : `${Math.min(fade, left * 2)}px`);
+		shelf.style.setProperty('--fade-right', next.disabled ? '0px' : `${Math.min(fade, right * 2)}px`);
+	}
+	previous.addEventListener('click', () => shelf.scrollBy({ left: -shelf.clientWidth * 0.8 }));
+	next.addEventListener('click', () => shelf.scrollBy({ left: shelf.clientWidth * 0.8 }));
+	shelf.addEventListener('scroll', updateEdges);
+
+	// Acompaña el giro en pantallas estrechas sin esperar al final de la animación.
+	const observer = new ResizeObserver(() => {
+		// Reserva espacio para que la portada y su foco queden fuera del degradado.
+		const space = shelf.clientWidth - (current?.offsetWidth ?? 0);
+		fade = Math.max(0, Math.min(48, space / 2 - 5));
+		shelf.style.scrollPaddingInline = `${fade + 5}px`;
+		if (current && shelf.scrollWidth > shelf.clientWidth) {
+			const start = current.offsetLeft - fade - 5;
+			const end = current.offsetLeft - space + fade + 5;
+			const left = Math.min(start, Math.max(shelf.scrollLeft, end));
+			if (left !== shelf.scrollLeft) shelf.scrollTo({ left, behavior: 'instant' });
+		}
+		updateEdges();
+	});
+	observer.observe(shelf);
+	volumes.forEach((volume) => observer.observe(volume));
+</script>
+
+<style>
+	.featured {
+		margin-bottom: 1rem;
+	}
+
+	:global(.is-searching) .featured {
+		display: none;
+	}
+
+	header, .controls, .formats, a {
+		display: flex;
+		align-items: center;
+	}
+
+	header {
+		justify-content: space-between;
+		min-height: 2.25rem;
+	}
+
+	.controls {
+		gap: 0.5rem;
+	}
+
+	.controls button {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 50%;
+	}
+
+	.controls button:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	header:has(.controls:not([hidden])) .toc-meta {
+		display: none;
+	}
+
+	.shelf {
+		position: relative;
+		display: flex;
+		gap: 3px;
+		overflow-x: auto;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+		padding: 1.5rem 5px 2rem;
+		margin-inline: -5px;
+		mask-image: linear-gradient(to right,
+			transparent, black var(--fade-left, 0px),
+			black calc(100% - var(--fade-right, 0px)), transparent);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.shelf { scroll-behavior: smooth; }
+	}
+
+	/* El ancho que ocupa cada cara equivale a su proyección durante el giro. */
+	@property --turn {
+		syntax: '<angle>';
+		inherits: true;
+		initial-value: 0deg;
+	}
+
+	.volume {
+		--turn: 0deg;
+		--depth: 3.75rem;
+		--width: 15.75rem;
+		--front: calc(var(--width) * sin(var(--turn)));
+		--side: cos(var(--turn));
+		--print: var(--cover-ink);
+		position: relative;
+		flex: var(--side) 0 calc(var(--front) + var(--depth) * var(--side));
+		height: 22rem;
+		color: var(--print);
+		border-radius: 4px;
+		box-shadow: var(--cover-shadow);
+		transition: --turn 460ms cubic-bezier(0.35, 0.05, 0.22, 1), translate 220ms var(--ease), box-shadow 220ms;
+	}
+
+	.thick { --depth: 5.125rem; }
+	.light { --print: #241d14; }
+
+	.volume.open {
+		--turn: 90deg;
+		translate: 0 -5px;
+		box-shadow: var(--cover-shadow-hover);
+	}
+
+	@media (hover: hover) {
+		.volume:not(.open):hover {
+			translate: 0 -11px;
+			box-shadow: var(--cover-shadow-hover);
+		}
+
+		.volume:hover .toggle::after {
+			content: '';
+			position: absolute;
+			inset: 100% 0 -11px;
+		}
+	}
+
+	.toggle, .spine, .front {
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+
+	.toggle {
+		text-align: left;
+	}
+
+	.spine, .front {
+		display: flex;
+		flex-direction: column;
+		background-color: var(--cloth);
+	}
+
+	.spine {
+		--inset: calc(12px * sin(var(--turn)));
+		clip-path: polygon(0 var(--inset), 100% 0, 100% 100%, 0 calc(100% - var(--inset)));
+		right: var(--front);
+		align-items: center;
+		justify-content: space-between;
+		overflow: clip;
+		padding-block: 1.65rem;
+		background-image: linear-gradient(90deg, #0004, #fff2 18%, #fff0 50%, #0001 82%, #0004);
+	}
+
+	.spine::before {
+		content: '';
+		position: absolute;
+		inset: 0.7rem 0;
+		border-block: 1px solid;
+		opacity: 0.48;
+	}
+
+	.lettering {
+		writing-mode: vertical-rl;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		align-items: flex-start;
+		justify-content: center;
+		height: 16.25rem;
+	}
+
+	.logo {
+		flex: none;
+		filter: brightness(0) invert(1);
+	}
+
+	.light .logo {
+		filter: brightness(0) invert(1) drop-shadow(0 1px 1.5px #27180499);
+	}
+
+	.lettering, .spine .logo {
+		transform: rotateY(calc(-1 * var(--turn)));
+	}
+
+	.title, h3 {
+		font: 500 1.4rem/1.04 var(--font-serif);
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+	}
+
+	.author {
+		font: 500 0.6875rem/1.2 var(--font-mono);
+		text-wrap: balance;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		opacity: 0.85;
+	}
+
+	.close {
+		display: none;
+		position: absolute;
+		top: 0.6rem;
+		right: 0.6rem;
+		padding: 0.6rem;
+		border-radius: 50%;
+		z-index: 1;
+	}
+
+	.open .close { display: block; }
+	.close:hover, .formats a:hover { background: #0002; }
+
+	.front {
+		--inset: calc(24px * var(--side));
+		clip-path: polygon(0 0, 100% var(--inset), 100% calc(100% - var(--inset)), 0 100%);
+		inset-inline: auto calc(var(--front) / 2);
+		width: var(--width);
+		transform: translateX(50%) rotateY(calc(90deg - var(--turn)));
+		pointer-events: none;
+		padding: 1.1rem 1rem 0.65rem 1.5rem;
+		border-radius: 3px 8px 8px 3px;
+		background-image: linear-gradient(90deg, #0003, #fff2 3%, #0002 5%, transparent 8%);
+	}
+
+	.front h3 {
+		font-size: 1.65rem;
+		margin: 1rem 0 0.45rem;
+	}
+
+	.front p {
+		font-size: 0.85rem;
+		line-height: 1.3;
+	}
+
+	.motif {
+		flex: 1;
+		margin: 0.9rem -1rem 0.9rem -1.5rem;
+		background: repeating-radial-gradient(circle at 100% 100%, currentColor 0 1px, transparent 2px 11px);
+		opacity: 0.2;
+	}
+
+	.open a { pointer-events: auto; }
+
+	a {
+		justify-content: center;
+		gap: 0.3rem;
+		font-weight: 500;
+		border-radius: var(--radius-sm);
+		outline-color: var(--print);
+	}
+
+	.read {
+		height: 2.6rem;
+		color: var(--cloth);
+		background: var(--print);
+		font-size: 0.9375rem;
+	}
+
+	.read:hover { opacity: 0.88; }
+
+	.read:last-child { margin-bottom: 0.6rem; }
+
+	.formats {
+		margin-top: 0.35rem;
+		justify-content: center;
+	}
+
+	.formats a {
+		padding: 0.55rem 0.4rem;
+		font-size: 0.8125rem;
+	}
+</style>

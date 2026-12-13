@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BookCard from '../components/BookCard.astro';
+import FeaturedBooks from '../components/FeaturedBooks.astro';
 import BackToTop from '../components/BackToTop.astro';
 import Icon from '../components/Icon.astro';
 import { librarySections, totalBooks, totalSections } from '../data/library';
@@ -14,9 +15,7 @@ import {
 	homeMeta,
 	siteConfig,
 } from '../data/seo';
-import { isMonochromeLogo, sectionLogoSources } from '../data/sectionLogos';
-
-const logoSymbol = (path: string) => path.replace('/logos/', '/temas.svg#').replace(/\.svg$/, '');
+import { isMonochromeLogo, logoSymbol, sectionLogoSources } from '../data/sectionLogos';
 
 const sectionEntries = librarySections
 	.map(getSectionPageEntry)
@@ -95,8 +94,8 @@ const structuredData = createHomeStructuredData();
 				</h1>
 
 				<p class="hero-sub">
-					Una biblioteca curada para leer online o descargar, sin registros ni muros de pago.
-					De JavaScript y Python a algoritmos, Git o bases de datos.
+					Una biblioteca curada para leer online o descargar, sin registros ni muros de pago.{' '}
+					<span class="hero-extra">De JavaScript y Python a algoritmos, Git o bases de datos.</span>
 				</p>
 
 				<div class="hero-search" data-hero-search>
@@ -130,6 +129,8 @@ const structuredData = createHomeStructuredData();
 					</div>
 				</div>
 			</section>
+
+			<FeaturedBooks />
 
 			<nav class="toc" id="temas" aria-labelledby="toc-title" data-toc>
 				<div class="toc-head">

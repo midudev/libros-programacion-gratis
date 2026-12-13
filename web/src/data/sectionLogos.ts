@@ -58,3 +58,5 @@ const monochromeLogoFiles = new Set([
 ]);
 
 export const isMonochromeLogo = (src: string) => monochromeLogoFiles.has(src.split('?')[0] ?? src);
+
+export const logoSymbol = (path: string) => path.replace('/logos/', '/temas.svg#').replace(/\.svg$/, '');
