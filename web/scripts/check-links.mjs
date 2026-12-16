@@ -20,6 +20,8 @@ const defaultOptions = {
 
 const nonNavigableRelations = new Set(['dns-prefetch', 'preconnect']);
 const retryableStatuses = new Set([429, 503, 504]);
+// Responden 403 a GitHub Actions aunque la página funcione en el navegador.
+const botBlockingHosts = new Set(['nytimes.com', 'www.nytimes.com', 'docs.angular.lat']);
 const transientNetworkErrors = new Set([
   'EAI_AGAIN',
   'ECONNREFUSED',
@@ -408,7 +410,8 @@ function getSoftExternalFailure(result, hostname) {
     return null;
   }
 
-  if (result.status === 403 && (hostname === 'nytimes.com' || hostname === 'www.nytimes.com')) {
+  // 468 es el código con el que el WAF SafeLine rechaza a los bots.
+  if (result.status === 468 || (result.status === 403 && botBlockingHosts.has(hostname))) {
     return 'external-bot-blocked';
   }
 

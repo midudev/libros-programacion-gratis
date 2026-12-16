@@ -167,7 +167,7 @@ Tipos, tooling y confianza para escalar aplicaciones front y back.
 - [Introducción a TypeScript](https://librosgratis.dev/books/typescript-introduccion-adictos-trabajo.pdf) — Adictos al Trabajo · PDF, EPUB
 - [TypeScript para Principiantes](https://librosgratis.dev/books/typescript-para-principiantes-envato-tuts.pdf) — Envato Tuts+ · PDF, EPUB
 - [Manual de TypeScript](https://librosgratis.dev/books/typescript-manual-valverde.pdf) — Emmanuel Valverde y Pedro Hernández-Mora · PDF
-- [Uso avanzado de TypeScript en un ejemplo real](https://neliosoftware.com/es/blog/uso-avanzado-de-typescript/) — Nelio Software · HTML
+- [Uso avanzado de TypeScript en un ejemplo real](https://web.archive.org/web/20240527001903/https://neliosoftware.com/es/blog/uso-avanzado-de-typescript-parte-1/) — Nelio Software · HTML
 - [Aprendizaje TypeScript](https://librosgratis.dev/books/typescript-aprendizaje.pdf) — RipTutorial · PDF, EPUB
 - [The Concise TypeScript Book (en español)](https://gibbok.github.io/typescript-book/es-es/book/the-concise-typescript-book/) — Simone Poggiali · HTML, PDF
 - [Clean Code TypeScript](https://github.com/3xp1o1t/clean-code-typescript) — labs42io, traducido por 3xp1o1t · HTML

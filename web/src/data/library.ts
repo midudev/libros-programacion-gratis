@@ -615,7 +615,7 @@ export const librarySections: LibrarySection[] = [
       {
         id: 'uso-avanzado-de-typescript-en-un-ejemplo-real',
         title: 'Uso avanzado de TypeScript en un ejemplo real',
-        href: 'https://neliosoftware.com/es/blog/uso-avanzado-de-typescript/',
+        href: 'https://web.archive.org/web/20240527001903/https://neliosoftware.com/es/blog/uso-avanzado-de-typescript-parte-1/',
         author: 'Nelio Software',
         formats: ['HTML'],
       },
