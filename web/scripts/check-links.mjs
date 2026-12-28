@@ -536,12 +536,12 @@ async function main() {
   const rootDir = resolve(options.dist);
 
   if (!existsSync(rootDir)) {
-    throw new Error(`Build output not found: ${rootDir}. Run pnpm build first.`);
+    throw new Error(`Build output not found: ${rootDir}. Run bun run build first.`);
   }
 
   const htmlFiles = walkHtmlFiles(rootDir);
   if (htmlFiles.length === 0) {
-    throw new Error(`No HTML files in ${rootDir}. Run pnpm build first.`);
+    throw new Error(`No HTML files in ${rootDir}. Run bun run build first.`);
   }
 
   const links = dedupeLinks(htmlFiles.flatMap((file) => extractLinks(file, rootDir)));

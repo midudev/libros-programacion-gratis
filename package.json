@@ -1,14 +1,20 @@
 {
   "name": "libros-programacion-gratis",
   "private": true,
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "bun@1.5.0",
   "engines": {
     "node": ">=24.0.0"
   },
   "scripts": {
-    "dev": "pnpm -C web dev",
-    "build": "pnpm -C web build",
-    "check:links": "pnpm -C web build && pnpm -C web check:links",
-    "deploy": "pnpm -C web run deploy"
+    "dev": "bun run --cwd web dev",
+    "build": "bun run --cwd web build",
+    "check:links": "bun run --cwd web build && bun run --cwd web check:links",
+    "deploy": "bun run --cwd web deploy"
+  },
+  "trustedDependencies": ["esbuild", "sharp", "workerd"],
+  "workspaces": ["web"],
+  "overrides": {
+    "domutils@3": "4.1.2",
+    "css-what@7": "8.1.0"
   }
 }

@@ -99,7 +99,7 @@ const chrome = findChrome();
 
 await mkdir(path.dirname(outputPath), { recursive: true });
 
-const devServer = spawn('pnpm', ['exec', 'astro', 'dev', '--host', '127.0.0.1', '--port', String(port)], {
+const devServer = spawn('bunx', ['astro', 'dev', '--host', '127.0.0.1', '--port', String(port)], {
 	cwd: webRoot,
 	stdio: 'inherit',
 });

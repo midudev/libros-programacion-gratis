@@ -27,7 +27,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.0.3",
     "@tabler/icons": "3.57.0",
-    "cf": "1.2.0",
+    "cf": "1.4.0",
     "svgo": "4.1.0"
   }
 }
